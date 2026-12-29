@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Common Room | Harshit Bhadauriya</title>
+<meta name="description" content="A logo for a quarterly showcase, with its purpose hidden in three letters.">
+<link rel="canonical" href="https://iamharshit.com/work/the-common-room/">
+<meta property="og:title" content="The Common Room, by Harshit Bhadauriya">
+<meta property="og:description" content="A logo for a quarterly showcase, with its purpose hidden in three letters.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamharshit.com/work/the-common-room/">
+<meta property="og:image" content="https://iamharshit.com/work/media/the-common-room.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=3">
+<link rel="stylesheet" href="/work/work.css?v=1">
+<script src="/site.js?v=3"></script>
+</head>
+<body>
+
+<header class="wrap">
+  <nav aria-label="Main">
+    <a href="/">Harshit Bhadauriya</a>
+    <a href="/#apps" aria-current="true">Projects</a>
+    <a href="/videos/">Videos</a>
+    <a href="/#photography">Photography</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="top">
+    <div>
+      <h1 class="on">The Common <span style="white-space:nowrap">Room <span class="switch" aria-hidden="true"></span></span></h1>
+      <p class="line">A logo for a quarterly showcase, with its purpose hidden in three letters.</p>
+      <p class="why">The Common Room is where leaders and colleagues talk openly. The logo had to say that without a tagline.</p>
+    </div>
+    <div class="screen on-white"><div class="device film"><video src="/work/media/the-common-room.mp4" poster="/work/media/the-common-room.jpg" width="1280" height="720" muted loop playsinline autoplay aria-label="Silent recording of The Common Room"></video></div><button class="play-pause" type="button">Pause</button></div>
+  </div>
+  <ul class="shots">
+    <li><div class="pic letter"><img src="/work/media/letter-t.svg" alt="The t holds a conversation" loading="lazy"></div><h2>The t holds a conversation</h2><p>A chat box, for open dialogue.</p></li>
+    <li><div class="pic letter"><img src="/work/media/letter-c.svg" alt="The C is a person" loading="lazy"></div><h2>The C is a person</h2><p>For everyone in the business, and their stories.</p></li>
+    <li><div class="pic letter"><img src="/work/media/letter-r.svg" alt="The R is a microphone" loading="lazy"></div><h2>The R is a microphone</h2><p>For a place where people are heard.</p></li>
+  </ul>
+
+  <a class="next" href="/work/workdesk/"><span class="switch" aria-hidden="true"></span><span><small>Next</small>WorkDesk</span></a>
+</main>
+
+<footer><div class="wrap">
+  <span>© Harshit Bhadauriya</span>
+  <a href="https://www.youtube.com/@themissingw">The Missing W on YouTube</a>
+  <a href="https://www.linkedin.com/in/harshit-bhadauriya/">LinkedIn</a>
+</div></footer>
+
+<script>
+const film = document.querySelector('.screen video'), button = document.querySelector('.play-pause');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { film.autoplay = false; film.pause(); }
+const label = () => button.textContent = film.paused ? 'Play' : 'Pause';
+film.addEventListener('play', label); film.addEventListener('pause', label); label();
+button.addEventListener('click', () => film.paused ? film.play() : film.pause());
+</script>
+</body>
+</html>

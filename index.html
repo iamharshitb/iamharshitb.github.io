@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=2">
-<script src="/site.js?v=2"></script>
+<link rel="stylesheet" href="/site.css?v=3">
+<script src="/site.js?v=3"></script>
 <style>
   .hero .wrap { min-height: min(100svh, 860px); display: flex; flex-direction: column; padding-bottom: 2.5rem; }
   .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; align-items: end; margin: auto 0 2.6rem; padding-top: 2rem; }
@@ -48,12 +48,28 @@
   .more { display: inline-block; padding: .5rem 0; font-weight: 500; text-underline-offset: .35em; text-decoration-color: var(--green); text-decoration-thickness: 2px; }
   .more:hover { text-decoration-thickness: 4px; }
 
-  .apps, .photos { margin-top: 8rem; }
-  .apps ul { list-style: none; margin-top: 2.6rem; }
-  .apps li { display: grid; grid-template-columns: 7rem minmax(0, 4fr) minmax(0, 6fr) 11rem; gap: 0 2rem; align-items: center; padding: 1.15rem 0; }
-  .apps h3 { font-size: clamp(2rem, 3.6vw, 3.1rem); letter-spacing: -.035em; }
-  .apps b { font-weight: 400; text-align: right; }
-  .off h3, .off b { color: var(--grey); }
+  .built, .photos { margin-top: 8rem; }
+  /* One switch is on at a time, and its project plays on the stage beside the list. */
+  .built ul { list-style: none; position: relative; margin-top: 3rem; min-height: 44rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+  .built li { width: 44%; display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 0 1.8rem; align-items: start; }
+  .flip { border-radius: 9rem; display: block; line-height: 0; }
+  .flip .switch { transition: background .5s; }
+  .flip .switch::after { transition: transform .5s cubic-bezier(.65, 0, .2, 1), background .5s; }
+  .now .flip .switch { background: var(--green); }
+  .now .flip .switch::after { transform: translateX(var(--travel)); background: var(--night); }
+  .built h3 { font-size: clamp(2rem, 3.4vw, 3rem); letter-spacing: -.035em; color: var(--grey); transition: color .5s; }
+  .built h3 a { text-decoration: none; }
+  .built h3 a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .15em; }
+  .now h3 { color: var(--paper); }
+  .built p { margin-top: .4rem; max-width: 27em; }
+  .built b { display: block; margin-top: .3rem; font-weight: 400; color: var(--grey); }
+  .stage { position: absolute; inset: 0 0 0 auto; width: 51%; display: grid; place-items: center; border-radius: 1.6rem; background: var(--slate); overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
+  .now .stage { opacity: 1; visibility: visible; }
+  .now .device { view-transition-name: device; }
+  .stage .device { transform: translateY(2rem); transition: transform .8s var(--ease); }
+  .now .stage .device { transform: none; }
+  .stage .phone { height: 39.5rem; }
+  .hold { margin-top: 1.4rem; padding: .5rem 0; text-decoration: underline; text-underline-offset: .35em; text-decoration-color: var(--green); text-decoration-thickness: 2px; font-weight: 500; }
 
   .photos > p { font-size: 1.25rem; line-height: 1.5; margin-top: 1.2rem; }
   .row { display: flex; gap: 1.2rem; margin-top: 1.2rem; }
@@ -75,11 +91,18 @@
 
   @media (max-width: 1050px) {
     .work .wrap { grid-template-columns: minmax(0, 1fr); }
-    .apps li { grid-template-columns: 6.2rem minmax(0, 1fr) 9rem; gap: .3rem 1.6rem; }
-    .apps p { grid-area: 2 / 2; }
-    .apps p:empty { display: none; }
+  }
+  @media (max-width: 1050px) {
+    .built ul { min-height: 0; gap: 4rem; }
+    .built li { width: auto; }
+    .stage { position: relative; inset: auto; width: auto; grid-column: 1 / -1; margin-top: 1.4rem; opacity: 1; visibility: visible; padding: 1.6rem; }
+    .stage:has(.film) { padding: 0; }
+    .stage .phone { height: auto; width: min(17rem, 74%); }
+    .stage .device { transform: none; }
+    .built h3 { color: var(--paper); }
   }
   @media (max-width: 768px) {
+    .built li { grid-template-columns: 4.4rem minmax(0, 1fr); gap: 0 1.1rem; }
     .hero .wrap { min-height: 0; padding-bottom: 1.6rem; }
     .intro, .work .wrap, .jobs { grid-template-columns: minmax(0, 1fr); }
     .intro { gap: 1rem; margin: 2.2rem 0 1.8rem; padding: 0; }
@@ -95,9 +118,7 @@
     .reel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem .9rem; }
     .long { grid-column: 1 / -1; }
     .reel .short:nth-child(4) { display: none; }
-    .apps, .photos { margin-top: 4.5rem; }
-    .apps li { grid-template-columns: 4.6rem minmax(0, 1fr); gap: .2rem 1rem; padding: .9rem 0; }
-    .apps p, .apps b { grid-area: auto / 2; text-align: left; }
+    .built, .photos { margin-top: 4.5rem; }
     .row, .row.first { gap: .7rem; margin-top: .7rem; }
     .row.first { flex-direction: column; margin-top: 2rem; }
     .row.first .photo { flex: none; }
@@ -128,10 +149,6 @@
     @keyframes across { from { transform: translateX(calc(var(--run) * -1)); } }
     @keyframes from-right { from { clip-path: inset(-20% 0 -20% 100%); } to { clip-path: inset(-20% 0 -20% 0); } }
     @keyframes from-left { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
-
-    .moves .apps .on:not(.seen) h3 { color: var(--grey); }
-    .moves .apps .on.seen h3 { animation: name .7s ease calc(.25s + var(--i) * .22s) backwards; }
-    @keyframes name { from { color: var(--grey); } }
 
     /* Tied to scrolling, in browsers that support it. */
     @supports (animation-timeline: view()) {
@@ -192,16 +209,36 @@
     <a class="more" href="/videos/">See all videos</a>
   </section>
 
-  <section class="apps" id="apps">
-    <h2>Apps I’ve switched on</h2>
+  <section class="built" id="apps">
+    <h2>Things I’ve switched on</h2>
     <ul>
-        <li class="on"><span class="switch" aria-hidden="true"></span><h3>WorkDesk</h3><p>A task tracker for my communications team, with priority snapshots, announcements and collectable player cards.</p><b>Built</b></li>
-        <li class="on"><span class="switch" aria-hidden="true"></span><h3>CourtTrack</h3><p>A badminton tracker for any group: rivalries, a leaderboard and session stats.</p><b>Play Store soon</b></li>
-        <li class="off"><span class="switch" aria-hidden="true"></span><h3>HomeHub</h3><p></p><b>In development</b></li>
-        <li class="off"><span class="switch" aria-hidden="true"></span><h3>FocusFlow</h3><p></p><b>In development</b></li>
-        <li class="off"><span class="switch" aria-hidden="true"></span><h3>NEXUS</h3><p></p><b>In development</b></li>
-        <li class="off"><span class="switch" aria-hidden="true"></span><h3>GeoSignal</h3><p></p><b>In development</b></li>
+      <li class="now">
+        <button class="flip" type="button" aria-pressed="true" aria-label="Show WorkDesk"><span class="switch"></span></button>
+        <div class="says"><h3><a href="/work/workdesk/">WorkDesk</a></h3><p>A task tracker for my communications team, with everyone’s week on one screen.</p></div>
+        <a class="stage" href="/work/workdesk/" tabindex="-1" aria-hidden="true"><div class="device phone"><video src="/work/media/workdesk.mp4" poster="/work/media/workdesk.jpg" width="780" height="1560" muted loop playsinline preload="none" aria-label="Silent recording of WorkDesk"></video></div></a>
+      </li>
+      <li>
+        <button class="flip" type="button" aria-pressed="false" aria-label="Show CourtTrack"><span class="switch"></span></button>
+        <div class="says"><h3><a href="/work/courttrack/">CourtTrack</a></h3><p>A badminton tracker for any group: rivalries, a leaderboard and session stats.</p><b>Play Store soon</b></div>
+        <a class="stage" href="/work/courttrack/" tabindex="-1" aria-hidden="true"><div class="device phone"><video src="/work/media/courttrack.mp4" poster="/work/media/courttrack.jpg" width="780" height="1560" muted loop playsinline preload="none" aria-label="Silent recording of CourtTrack"></video></div></a>
+      </li>
+      <li>
+        <button class="flip" type="button" aria-pressed="false" aria-label="Show The Missing W"><span class="switch"></span></button>
+        <div class="says"><h3><a href="/work/the-missing-w/">The Missing W</a></h3><p>A weekly news show about the W that usually goes missing: what it means for you.</p></div>
+        <a class="stage on-paper" href="/work/the-missing-w/" tabindex="-1" aria-hidden="true"><div class="device film"><video src="/work/media/the-missing-w.mp4" poster="/work/media/the-missing-w.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Silent recording of The Missing W"></video></div></a>
+      </li>
+      <li>
+        <button class="flip" type="button" aria-pressed="false" aria-label="Show Expo Stall App"><span class="switch"></span></button>
+        <div class="says"><h3><a href="/work/expo-stall/">Expo Stall App</a></h3><p>Runs a busy exhibition stall: a live floor map, customer visits and a day report.</p></div>
+        <a class="stage" href="/work/expo-stall/" tabindex="-1" aria-hidden="true"><div class="device laptop"><video src="/work/media/expo-stall.mp4" poster="/work/media/expo-stall.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="Silent recording of Expo Stall App"></video></div></a>
+      </li>
+      <li>
+        <button class="flip" type="button" aria-pressed="false" aria-label="Show The Common Room"><span class="switch"></span></button>
+        <div class="says"><h3><a href="/work/the-common-room/">The Common Room</a></h3><p>A logo for a quarterly showcase, with its purpose hidden in three letters.</p></div>
+        <a class="stage on-white" href="/work/the-common-room/" tabindex="-1" aria-hidden="true"><div class="device film"><video src="/work/media/the-common-room.mp4" poster="/work/media/the-common-room.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Silent recording of The Common Room"></video></div></a>
+      </li>
     </ul>
+    <button class="hold" type="button">Pause the recordings</button>
   </section>
 
   <section class="photos" id="photography">
@@ -274,6 +311,41 @@ fetch('/videos/videos.json', { cache: 'no-cache' })
     document.getElementById('reel').append(...[...pick('long', 1), ...pick('short', 3)].map(card));
   })
   .catch(() => document.getElementById('reel').remove());
+
+// Projects: one switch on at a time. It moves on by itself until the visitor picks one.
+(() => {
+  const list = [...document.querySelectorAll('.built li')], wide = matchMedia('(min-width: 1051px)');
+  const hold = document.querySelector('.hold'), section = document.querySelector('.built');
+  let held = matchMedia('(prefers-reduced-motion: reduce)').matches, picked = false, near = false, shown = new Set();
+  const film = li => li.querySelector('video');
+  function update() {
+    list.forEach(li => {
+      const on = !held && near && (wide.matches ? li.classList.contains('now') : shown.has(li));
+      if (on) film(li).play().catch(() => {}); else film(li).pause();
+      film(li).loop = !wide.matches || picked;
+    });
+    hold.textContent = held ? 'Play the recordings' : 'Pause the recordings';
+  }
+  function show(li) {
+    list.forEach(x => { x.classList.toggle('now', x === li); x.querySelector('.flip').setAttribute('aria-pressed', x === li); });
+    if (film(li).currentTime) film(li).currentTime = 0;
+    update();
+  }
+  list.forEach((li, i) => {
+    li.querySelector('.flip').addEventListener('click', () => { picked = true; held = false; show(li); });
+    li.querySelector('.says').addEventListener('pointerenter', e => { if (wide.matches && e.pointerType === 'mouse' && !li.classList.contains('now')) { picked = true; show(li); } });
+    film(li).addEventListener('ended', () => { if (wide.matches) show(list[(i + 1) % list.length]); });
+  });
+  hold.addEventListener('click', () => { held = !held; update(); });
+  wide.addEventListener('change', update);
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; update(); }).observe(section);
+  // On a phone every project has its own stage, and the switch follows the one on screen.
+  const look = new IntersectionObserver(es => {
+    es.forEach(e => shown[e.isIntersecting ? 'add' : 'delete'](e.target.closest('li')));
+    if (!wide.matches) { list.forEach(li => { li.classList.toggle('now', shown.has(li)); li.querySelector('.flip').setAttribute('aria-pressed', shown.has(li)); }); update(); }
+  }, { threshold: .55 });
+  list.forEach(li => look.observe(li.querySelector('.stage')));
+})();
 
 const viewer = document.getElementById('viewer');
 document.querySelectorAll('.photo').forEach(b => b.addEventListener('click', () => {

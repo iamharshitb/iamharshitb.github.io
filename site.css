@@ -41,6 +41,15 @@ nav a[aria-current] { text-decoration-color: var(--green); }
 .on .switch { background: var(--green); }
 .on .switch::after { left: auto; right: .3rem; background: var(--night); }
 
+/* Phones, laptops and films that show a project */
+.device { position: relative; overflow: hidden; background: #000; }
+.device video, .device img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.phone { aspect-ratio: 1 / 2; border-radius: 2.6rem; border: .55rem solid var(--night); outline: 1px solid var(--grey); }
+.laptop { width: 90%; aspect-ratio: 16 / 10; border: .6rem solid var(--night); border-bottom-width: 1.1rem; border-radius: 1rem 1rem .3rem .3rem; outline: 1px solid var(--grey); }
+.film { width: 100%; aspect-ratio: 16 / 9; }
+.stage.on-paper, .screen.on-paper { background: #E1DDD3; }
+.stage.on-white, .screen.on-white { background: #fff; }
+
 footer { background: var(--foot, var(--night)); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: .3rem 2rem; padding-block: 1.6rem 2.2rem; font-size: .95rem; }
 footer span { margin-right: auto; padding: .4rem 0; }
@@ -74,13 +83,11 @@ footer a { padding: .4rem 0; text-underline-offset: .3em; }
     to { clip-path: circle(150% at calc(100% - 2.25rem) calc(100% - 2.25rem)); }
   }
 
-  /* Small switches: finished ones switch on, the others only try to. */
-  .moves li.on:not(.seen) .switch, .moves h1 .switch:not(.seen) { background: var(--slate); }
-  .moves li.on:not(.seen) .switch::after, .moves h1 .switch:not(.seen)::after { transform: translateX(calc(var(--travel) * -1)); background: var(--grey); }
-  .moves .on.seen .switch, .moves h1 .switch.seen { animation: light .7s ease calc(.25s + var(--i) * .22s) backwards; }
-  .moves .on.seen .switch::after, .moves h1 .switch.seen::after { animation: slide .7s cubic-bezier(.65, 0, .2, 1) calc(.25s + var(--i) * .22s) backwards; }
-  .moves .off.seen .switch::after { animation: nudge .9s ease calc(.5s + var(--i) * .12s); }
+  /* The switch beside a page title turns on. */
+  .moves h1 .switch:not(.seen) { background: var(--slate); }
+  .moves h1 .switch:not(.seen)::after { transform: translateX(calc(var(--travel) * -1)); background: var(--grey); }
+  .moves h1 .switch.seen { animation: light .7s ease calc(.25s + var(--i) * .22s) backwards; }
+  .moves h1 .switch.seen::after { animation: slide .7s cubic-bezier(.65, 0, .2, 1) calc(.25s + var(--i) * .22s) backwards; }
   @keyframes light { from { background: var(--slate); } }
   @keyframes slide { from { transform: translateX(calc(var(--travel) * -1)); background: var(--grey); } }
-  @keyframes nudge { 35% { transform: translateX(calc(var(--travel) * .4)); } 60% { transform: none; } 78% { transform: translateX(calc(var(--travel) * .12)); } }
 }

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Missing W | Harshit Bhadauriya</title>
+<meta name="description" content="A weekly news show about the W that usually goes missing: what it means for you.">
+<link rel="canonical" href="https://iamharshit.com/work/the-missing-w/">
+<meta property="og:title" content="The Missing W, by Harshit Bhadauriya">
+<meta property="og:description" content="A weekly news show about the W that usually goes missing: what it means for you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamharshit.com/work/the-missing-w/">
+<meta property="og:image" content="https://iamharshit.com/work/media/the-missing-w.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=3">
+<link rel="stylesheet" href="/work/work.css?v=1">
+<script src="/site.js?v=3"></script>
+</head>
+<body>
+
+<header class="wrap">
+  <nav aria-label="Main">
+    <a href="/">Harshit Bhadauriya</a>
+    <a href="/#apps" aria-current="true">Projects</a>
+    <a href="/videos/">Videos</a>
+    <a href="/#photography">Photography</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="top">
+    <div>
+      <h1 class="on">The <span style="white-space:nowrap">Missing W <span class="switch" aria-hidden="true"></span></span></h1>
+      <p class="line">A weekly news show about the W that usually goes missing: what it means for you.</p>
+      <p class="why">News covers who, what, when, where and why. I wanted one more: what does it mean for you?</p>
+      <a class="go" href="/videos/">Watch the videos</a>
+    </div>
+    <div class="screen on-paper"><div class="device film"><video src="/work/media/the-missing-w.mp4" poster="/work/media/the-missing-w.jpg" width="1280" height="720" muted loop playsinline autoplay aria-label="Silent recording of The Missing W"></video></div><button class="play-pause" type="button">Pause</button></div>
+  </div>
+  <ul class="shots">
+    <li><div class="pic"><div class="device film"><img src="/work/media/mw-1.jpg" alt="The Missing W: A look of its own" loading="lazy"></div></div><h2>A look of its own</h2><p>Name, logo, type, colour and movement, written down as one system.</p></li>
+    <li><div class="pic"><div class="device film"><img src="/work/media/mw-2.jpg" alt="The Missing W: Facts you can check" loading="lazy"></div></div><h2>Facts you can check</h2><p>Every claim carries its source and the date the story broke.</p></li>
+    <li><div class="pic"><div class="device cover"><img src="/work/media/mw-3.jpg" alt="The Missing W: One week, many sizes" loading="lazy"></div></div><h2>One week, many sizes</h2><p>A full episode for YouTube, and short upright videos cut for phones.</p></li>
+  </ul>
+
+  <a class="next" href="/work/expo-stall/"><span class="switch" aria-hidden="true"></span><span><small>Next</small>Expo Stall App</span></a>
+</main>
+
+<footer><div class="wrap">
+  <span>© Harshit Bhadauriya</span>
+  <a href="https://www.youtube.com/@themissingw">The Missing W on YouTube</a>
+  <a href="https://www.linkedin.com/in/harshit-bhadauriya/">LinkedIn</a>
+</div></footer>
+
+<script>
+const film = document.querySelector('.screen video'), button = document.querySelector('.play-pause');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { film.autoplay = false; film.pause(); }
+const label = () => button.textContent = film.paused ? 'Play' : 'Pause';
+film.addEventListener('play', label); film.addEventListener('pause', label); label();
+button.addEventListener('click', () => film.paused ? film.play() : film.pause());
+</script>
+</body>
+</html>

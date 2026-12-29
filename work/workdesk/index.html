@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkDesk | Harshit Bhadauriya</title>
+<meta name="description" content="A task tracker for my communications team, with everyone’s week on one screen.">
+<link rel="canonical" href="https://iamharshit.com/work/workdesk/">
+<meta property="og:title" content="WorkDesk, by Harshit Bhadauriya">
+<meta property="og:description" content="A task tracker for my communications team, with everyone’s week on one screen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamharshit.com/work/workdesk/">
+<meta property="og:image" content="https://iamharshit.com/work/media/workdesk.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=3">
+<link rel="stylesheet" href="/work/work.css?v=1">
+<script src="/site.js?v=3"></script>
+</head>
+<body>
+
+<header class="wrap">
+  <nav aria-label="Main">
+    <a href="/">Harshit Bhadauriya</a>
+    <a href="/#apps" aria-current="true">Projects</a>
+    <a href="/videos/">Videos</a>
+    <a href="/#photography">Photography</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="top">
+    <div>
+      <h1 class="on"><span style="white-space:nowrap">WorkDesk <span class="switch" aria-hidden="true"></span></span></h1>
+      <p class="line">A task tracker for my communications team, with everyone’s week on one screen.</p>
+      <p class="why">One small team, several projects, and the same question every Monday: what matters this week?</p>
+    </div>
+    <div class="screen"><div class="device phone"><video src="/work/media/workdesk.mp4" poster="/work/media/workdesk.jpg" width="780" height="1560" muted loop playsinline autoplay aria-label="Silent recording of WorkDesk"></video></div><button class="play-pause" type="button">Pause</button></div>
+  </div>
+  <ul class="shots">
+    <li><div class="pic"><div class="device phone"><img src="/work/media/wd-1.jpg" alt="WorkDesk: The week, not the backlog" loading="lazy"></div></div><h2>The week, not the backlog</h2><p>Everyone picks up to ten tasks. The list starts fresh every Monday, so nothing old sits there quietly.</p></li>
+    <li><div class="pic"><div class="device phone"><img src="/work/media/wd-2.jpg" alt="WorkDesk: Who has what" loading="lazy"></div></div><h2>Who has what</h2><p>Open a name to see that person’s tasks. No status meeting needed.</p></li>
+    <li><div class="pic"><div class="device phone"><img src="/work/media/wd-3.jpg" alt="WorkDesk: The report writes itself" loading="lazy"></div></div><h2>The report writes itself</h2><p>Finished work turns into a quarterly summary, ready to share or drop into a slide.</p></li>
+  </ul>
+  <p class="note">Shown with made-up names and tasks.</p>
+  <a class="next" href="/work/courttrack/"><span class="switch" aria-hidden="true"></span><span><small>Next</small>CourtTrack</span></a>
+</main>
+
+<footer><div class="wrap">
+  <span>© Harshit Bhadauriya</span>
+  <a href="https://www.youtube.com/@themissingw">The Missing W on YouTube</a>
+  <a href="https://www.linkedin.com/in/harshit-bhadauriya/">LinkedIn</a>
+</div></footer>
+
+<script>
+const film = document.querySelector('.screen video'), button = document.querySelector('.play-pause');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { film.autoplay = false; film.pause(); }
+const label = () => button.textContent = film.paused ? 'Play' : 'Pause';
+film.addEventListener('play', label); film.addEventListener('pause', label); label();
+button.addEventListener('click', () => film.paused ? film.play() : film.pause());
+</script>
+</body>
+</html>

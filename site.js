@@ -2,7 +2,7 @@
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('moves');
   addEventListener('DOMContentLoaded', () => {
-    const targets = '.pill, .card, .apps li, h1 .switch';
+    const targets = '.pill, .card, h1 .switch';
     // Each part moves once, the first time it is scrolled into view.
     const seen = new IntersectionObserver(entries => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); }
