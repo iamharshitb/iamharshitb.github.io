@@ -13,102 +13,54 @@
 <meta property="og:image" content="https://iamharshit.com/videos/thumbs/5TXX-ce6gZw.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
 <style>
-  :root {
-    --bg: #F2EDE6; --ink: #0E0E0E; --coral: #FF3B2F; --coral-text: #C4231A; --dark: #111111;
-    --font-display: 'Bebas Neue', sans-serif;
-    --font-body: 'DM Mono', monospace;
-    --font-accent: 'Instrument Serif', serif;
-  }
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); }
-  a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
-
-  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; border-bottom: 1px solid rgba(14,14,14,.15); }
-  nav svg { height: 36px; width: auto; display: block; }
-  nav ul { display: flex; gap: 36px; list-style: none; }
-  nav li a { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 8px 0; border-bottom: 1.5px solid transparent; }
-  nav li a:hover, nav li a[aria-current] { border-color: var(--coral); }
-
-  main { max-width: 1400px; margin: 0 auto; padding: 5rem 2.5rem 7rem; }
-  h1 { font: 400 clamp(4rem, 11vw, 9rem)/.9 var(--font-display); }
-  h1 span { color: var(--coral); }
-  .intro { font: italic 400 clamp(1.15rem, 2vw, 1.5rem)/1.5 var(--font-accent); max-width: 34em; margin: 1.2rem 0 4rem; }
-
-  h2 { font: 400 clamp(2.4rem, 5vw, 4rem)/1 var(--font-display); margin-bottom: 1.5rem; }
-  section + section { margin-top: 6rem; }
-  .about { font: italic 400 1.2rem/1.5 var(--font-accent); max-width: 34em; margin: -.6rem 0 2rem; }
-  .sub { font: 400 1.8rem/1 var(--font-display); margin: 3.5rem 0 1.5rem; }
-
-  .episodes { display: grid; gap: 4rem 2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main { padding-block: 3.5rem 8rem; }
+  .intro { font-size: 1.35rem; line-height: 1.45; max-width: 30em; margin: 1.4rem 0 4.5rem; }
+  section + section { margin-top: 6.5rem; }
+  h2 { margin-bottom: 1.8rem; }
+  .about { font-size: 1.25rem; margin: -.8rem 0 2rem; }
+  .sub { font-size: 1.65rem; font-weight: 500; letter-spacing: -.02em; margin: 3rem 0 1.3rem; }
+  .episodes { display: grid; gap: 3.5rem 1.2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .episodes .card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 2.5rem; align-items: end; }
-  .episodes .card:first-child h3 { font-size: clamp(1.8rem, 2.9vw, 2.9rem); }
-  .shorts { display: grid; gap: 2.5rem 1.5rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-  .frame { position: relative; display: block; width: 100%; aspect-ratio: 16/9; background: var(--dark); border: 0; overflow: hidden; cursor: pointer; transition: transform .2s, box-shadow .2s; }
-  .short .frame { aspect-ratio: 9/16; }
-  button.frame:hover, a.frame:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--coral); }
-  .frame img, .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
-  .play { position: absolute; right: 0; bottom: 0; width: 56px; height: 56px; background: var(--coral); display: grid; place-items: center; }
-  .play svg { width: 20px; fill: #fff; }
-
-  .card h3 { font: 400 1.5rem/1.08 var(--font-display); letter-spacing: .01em; margin: 1rem 0 .6rem; }
-  .episodes .card:first-child h3 { margin-top: 0; }
-  .meta { font-size: .8rem; line-height: 1.6; color: rgba(14,14,14,.72); }
-  .links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-top: .4rem; }
-  .links a { font-size: .8rem; line-height: 2.2; text-decoration-color: var(--coral); text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
-  .links a:hover { color: var(--coral-text); }
-  .note { font-size: .9rem; line-height: 1.7; }
-
-  footer { background: var(--dark); color: var(--bg); padding: 2.5rem; display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; font-size: .8rem; }
-  footer a { text-underline-offset: 4px; }
-  footer span { margin-right: auto; }
-
+  .episodes .card:first-child h3 { font-size: clamp(1.6rem, 2.5vw, 2.2rem); line-height: 1.15; letter-spacing: -.025em; margin-top: 0; }
+  .shorts { display: grid; gap: 2.5rem 1.2rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .meta { margin-top: .5rem; font-size: .95rem; color: var(--grey); }
+  .links { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+  .links a { padding: .4rem 0; font-size: .95rem; font-weight: 500; text-decoration-color: var(--green); text-underline-offset: .35em; text-decoration-thickness: 2px; }
+  .links a:hover { text-decoration-thickness: 4px; }
   @media (max-width: 900px) { .shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 768px) {
-    nav { padding: 12px 16px; } nav svg { height: 26px; } nav ul { gap: 16px; }
-    main { padding: 3rem 1.2rem 4rem; } .intro { margin-bottom: 2.5rem; } section + section { margin-top: 4rem; }
-    .episodes, .episodes .card:first-child { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
-    .episodes { gap: 2.5rem; }
-    .play { width: 44px; height: 44px; } .play svg { width: 16px; }
-    .shorts { gap: 2rem 1rem; } .short h3 { font-size: 1.25rem; }
+    main { padding-block: 2rem 4.5rem; } .intro { font-size: 1.15rem; margin-bottom: 2.8rem; } section + section { margin-top: 4rem; }
+    .episodes, .episodes .card:first-child { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .episodes { gap: 2.5rem; } .shorts { gap: 2rem .9rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .frame { transition: none; } button.frame:hover, a.frame:hover { transform: none; } }
 </style>
 </head>
 <body>
 
-<nav aria-label="Main">
-  <a href="/" aria-label="Harshit Bhadauriya, home">
-    <svg viewBox="0 0 220 44" aria-hidden="true">
-      <g fill="#0E0E0E">
-        <g font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" letter-spacing="-2"><text x="0" y="36">H</text><text x="18" y="36">B</text></g>
-        <g font-family="'DM Mono', monospace" font-size="10" letter-spacing="2"><text x="66" y="20">HARSHIT</text><text x="66" y="35">BHADAURIYA</text></g>
-      </g>
-      <line x1="58" y1="4" x2="58" y2="40" stroke="#0E0E0E" stroke-width="1.2"/><circle cx="214" cy="33" r="3.5" fill="#FF3B2F"/>
-    </svg>
-  </a>
-  <ul>
-    <li><a href="/">Home</a></li>
-    <li><a href="/videos/" aria-current="page">Videos</a></li>
-    <li><a href="/#contact">Contact</a></li>
-  </ul>
-</nav>
+<header class="wrap">
+  <nav aria-label="Main">
+    <a href="/">Harshit Bhadauriya</a>
+    <a href="/#work">Work</a>
+    <a href="/videos/" aria-current="page">Videos</a>
+    <a href="/#photography">Photography</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
 
-<main>
-  <h1>Videos<span>.</span></h1>
+<main class="wrap">
+  <h1>Videos</h1>
   <p class="intro" id="intro">I write and voice The Missing W, a weekly news wrap about what the news means for you.</p>
   <div id="list"><noscript><p class="note">Watch them on <a href="https://www.youtube.com/@themissingw">The Missing W on YouTube</a>.</p></noscript></div>
 </main>
 
-<footer>
-  <span>© Harshit, iamharshit.com</span>
+<footer><div class="wrap">
+  <span>© Harshit Bhadauriya</span>
   <a href="https://www.youtube.com/@themissingw">The Missing W on YouTube</a>
   <a href="https://www.linkedin.com/in/harshit-bhadauriya/">LinkedIn</a>
-  <a href="mailto:hello@iamharshit.com">hello@iamharshit.com</a>
-</footer>
+</div></footer>
 
 <script>
 const list = document.getElementById('list');
