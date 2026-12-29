@@ -22,8 +22,8 @@ h1 .switch { vertical-align: .02em; margin-left: .12em; }
 .shots p { margin-top: .5rem; max-width: 26em; }
 .note { margin-top: 2.6rem; color: var(--grey); }
 .next { display: flex; align-items: center; gap: 1.6rem; margin-top: 7rem; text-decoration: none; font-size: clamp(2rem, 4.4vw, 3.8rem); letter-spacing: -.035em; font-weight: 500; line-height: 1.05; }
-.next .switch { flex: none; transition: background .5s; } .next .switch::after { transition: transform .5s var(--ease), background .5s; }
-.next:hover .switch, .next:focus-visible .switch { background: var(--green); } .next:hover .switch::after, .next:focus-visible .switch::after { transform: translateX(var(--travel)); background: var(--night); }
+.next .switch { flex: none; transition: --track .5s; } .next .switch::after { transition: transform .5s var(--ease); }
+.next:hover .switch, .next:focus-visible .switch { --track: var(--green); } .next:hover .switch::after, .next:focus-visible .switch::after { transform: translateX(var(--travel)); }
 .next small { display: block; font-size: 1.0625rem; letter-spacing: 0; font-weight: 400; color: var(--grey); margin-bottom: .3rem; }
 @media (max-width: 900px) {
   main { padding-block: 2rem 4.5rem; }
