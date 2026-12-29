@@ -14,12 +14,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=4">
+<link rel="stylesheet" href="/site.css?v=5">
 <script src="/site.js?v=3"></script>
 <style>
   main { padding-block: 3.5rem 8rem; }
   h1 .switch { vertical-align: .02em; margin-left: .12em; }
-  .intro { font-size: 1.35rem; line-height: 1.45; max-width: 30em; margin: 1.4rem 0 4.5rem; }
+  .intro { font-size: 1.35rem; line-height: 1.45; max-width: 30em; margin-top: 1.4rem; }
+  .intro { margin-bottom: 1.8rem; }
+  .subscribe { display: inline-flex; align-items: center; min-height: 3.4rem; margin-bottom: 4rem; padding: 0 1.8rem; border-radius: 9rem; background: var(--green); color: var(--night); font-weight: 600; text-decoration: none; }
+  .subscribe:hover { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; }
   section + section { margin-top: 6.5rem; }
   h2 { margin-bottom: 1.8rem; }
   .about { font-size: 1.25rem; margin: -.8rem 0 2rem; }
@@ -30,11 +33,11 @@
   .shorts { display: grid; gap: 2.5rem 1.2rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .meta { margin-top: .5rem; font-size: .95rem; color: var(--grey); }
   .links { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
-  .links a { padding: .4rem 0; font-size: .95rem; font-weight: 500; text-decoration-color: var(--green); text-underline-offset: .35em; text-decoration-thickness: 2px; }
+  .links a { padding: .68rem 0; font-size: .95rem; font-weight: 500; text-decoration-color: var(--green); text-underline-offset: .35em; text-decoration-thickness: 2px; }
   .links a:hover { text-decoration-thickness: 4px; }
   @media (max-width: 900px) { .shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 768px) {
-    main { padding-block: 2rem 4.5rem; } .intro { font-size: 1.15rem; margin-bottom: 2.8rem; } section + section { margin-top: 4rem; }
+    main { padding-block: 2rem 4.5rem; } .intro { font-size: 1.15rem; } .subscribe { margin-bottom: 2.8rem; } section + section { margin-top: 4rem; }
     .episodes, .episodes .card:first-child { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
     .episodes { gap: 2.5rem; } .shorts { gap: 2rem .9rem; }
   }
@@ -46,8 +49,9 @@
   <nav aria-label="Main">
     <a href="/">Harshit Bhadauriya</a>
     <a href="/#work">Work</a>
+    <a href="/#apps">Projects</a>
     <a href="/videos/" aria-current="page">Videos</a>
-    <a href="/#photography">Photography</a>
+    <a href="/#photography">Photos</a>
     <a href="/#contact">Contact</a>
   </nav>
 </header>
@@ -55,6 +59,7 @@
 <main class="wrap">
   <h1 class="on">Videos <span class="switch" aria-hidden="true"></span></h1>
   <p class="intro" id="intro">I write and voice The Missing W, a weekly news wrap about what the news means for you.</p>
+  <a class="subscribe" href="https://www.youtube.com/@themissingw?sub_confirmation=1">Subscribe on YouTube</a>
   <div id="list"><noscript><p class="note">Watch them on <a href="https://www.youtube.com/@themissingw">The Missing W on YouTube</a>.</p></noscript></div>
 </main>
 

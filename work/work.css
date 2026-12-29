@@ -9,14 +9,17 @@ h1 .switch { vertical-align: .02em; margin-left: .12em; }
 .go:hover { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; }
 .screen { position: relative; display: grid; place-items: center; border-radius: 1.6rem; background-color: var(--slate); overflow: hidden; }
 .screen .device { view-transition-name: device; }
-.screen:has(.phone) { padding: 2.4rem; } .screen:has(.laptop) { padding: 3rem 0; }
+.screen:has(.phone) { padding: 2.4rem; } .screen:has(.laptop) { padding: 3rem 0 4.8rem; }
 .screen .phone { width: min(20rem, 82%); }
-.play-pause { position: absolute; right: 1rem; bottom: 1rem; padding: .5rem 1.1rem; border-radius: 9rem; background: var(--night); color: var(--paper); font-weight: 500; }
+.play-pause { position: absolute; right: 1rem; bottom: 1rem; width: 3rem; height: 3rem; display: grid; place-items: center; border-radius: 50%; background: var(--night); color: var(--paper); }
+.play-pause svg { width: 1rem; fill: currentColor; }
 .shots { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin-top: 7rem; }
 .shots .pic { height: 26rem; display: grid; place-items: center; overflow: hidden; border-radius: 1.6rem; background: var(--slate); }
 .shots .phone { width: 15rem; margin-top: 2.2rem; align-self: start; }
 .shots .laptop { width: 88%; } .shots .film { width: 100%; }
 .shots .cover { height: 88%; aspect-ratio: 9 / 16; border-radius: 1rem; }
+/* Wide pictures sit on their own colour, so no empty bands show. */
+.shots .pic:has([src*="mw-1"]) { background: #2A33F0; } .shots .pic:has([src*="mw-2"]) { background: #E3DED8; }
 .shots .letter { background: #fff; } .shots .letter img { height: 62%; width: auto; }
 .shots h2 { font-size: 1.65rem; line-height: 1.15; letter-spacing: -.02em; margin-top: 1.3rem; }
 .shots p { margin-top: .5rem; max-width: 26em; }
