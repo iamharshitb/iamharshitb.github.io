@@ -1,0 +1,49 @@
+{
+  "channel": {
+    "name": "The Missing W",
+    "id": "UCJaUItmBKrad082yky5lpnA",
+    "url": "https://www.youtube.com/@themissingw"
+  },
+  "videos": [
+    {
+      "id": "ffZAQxPayQE",
+      "title": "331 to nil: America’s AI chip vote and India",
+      "date": "2026-12-28",
+      "kind": "short",
+      "show": "The Missing W",
+      "thumb": true
+    },
+    {
+      "id": "Fi7vkPb0ufI",
+      "title": "WhatsApp blocked rival AI in India. What next?",
+      "date": "2026-12-28",
+      "kind": "short",
+      "show": "The Missing W",
+      "thumb": true
+    },
+    {
+      "id": "3y8cx_KybXk",
+      "title": "₹100 lakh crore farm market: what’s in it for you?",
+      "date": "2026-12-28",
+      "kind": "short",
+      "show": "The Missing W",
+      "thumb": true
+    },
+    {
+      "id": "5TXX-ce6gZw",
+      "title": "US AI Chip Bill, India's Water Worry & Trade Deals | Week in 8 Stories",
+      "date": "2026-12-28",
+      "kind": "long",
+      "show": "The Missing W",
+      "thumb": true
+    },
+    {
+      "id": "YNfJoXJs8XE",
+      "title": "South India’s dams are 35% full: 3 things to ask",
+      "date": "2026-12-28",
+      "kind": "short",
+      "show": "The Missing W",
+      "thumb": true
+    }
+  ]
+}
