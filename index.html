@@ -35,7 +35,7 @@
   .pill strong { display: block; font-size: clamp(2.5rem, 7.6vw, 6.8rem); font-weight: 600; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
   .knob { position: absolute; z-index: 1; top: var(--gap); height: calc(100% - 2 * var(--gap)); aspect-ratio: 1; padding: .62rem; border-radius: 50%; background: var(--ring); box-shadow: 0 1.1rem 1.6rem -.2rem var(--well), 0 .2rem .4rem var(--shadow); transition: transform .5s var(--ease); }
   .knob img { border-radius: 50%; width: 100%; height: 100%; object-fit: cover; object-position: 62% 12%; }
-  .day { --track: #A3A6A2; justify-content: flex-end; text-align: right; }
+  .day { --track: #E3E5E1; --well: rgb(8 26 6 / .5); justify-content: flex-end; text-align: right; }
   .day .knob { left: var(--gap); }
   .night { --track: var(--green); }
   .night .knob { right: var(--gap); }
@@ -65,7 +65,7 @@
   .more { display: inline-block; padding: .58rem 0; font-weight: 500; text-underline-offset: .35em; text-decoration-color: var(--green); text-decoration-thickness: 2px; }
   .more:hover { text-decoration-thickness: 4px; }
 
-  .videos, .photos { margin-top: 8rem; }
+  .built, .photos { margin-top: 8rem; }
   .built, .photos { scroll-margin-top: 4rem; }
   /* One switch is on at a time, and its project plays on the stage beside the list. */
   .built ul { list-style: none; position: relative; margin-top: 3rem; min-height: 44rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
@@ -162,7 +162,7 @@
     .jobs { gap: 1.5rem; padding: 1.7rem 1.5rem 1.9rem; }
     .reel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem .9rem; }
     .reel .short:nth-child(4) { display: none; }
-    .videos, .photos { margin-top: 4.5rem; }
+    .built, .photos { margin-top: 4.5rem; }
     .built, .photos { scroll-margin-top: 2rem; }
     .row, .row.first { gap: .7rem; margin-top: .7rem; }
     .row.first { flex-direction: column; margin-top: 2rem; }
@@ -238,7 +238,7 @@
     <p>I lead internal communications at Bosch Mobility India. After work, I make apps, videos and photographs.</p>
   </div>
   <a class="pill day" href="#work"><span class="knob"><img src="/images/harshit.jpg" width="400" height="500" alt="Illustrated portrait of Harshit"></span><span class="says"><small>By day</small><strong>I tell stories</strong></span></a>
-  <a class="pill night" href="#apps"><span class="says"><small>By night</small><strong>I build things</strong></span><span class="knob"></span></a>
+  <a class="pill night" href="#night"><span class="says"><small>By night</small><strong>I build things</strong></span><span class="knob"></span></a>
 </div></header>
 
 <main>
@@ -258,6 +258,12 @@
 </div></section>
 
 <div class="own" id="night"><div class="wrap">
+  <section class="videos">
+    <h2>By night, a news show called The&nbsp;Missing&nbsp;W</h2>
+    <div class="reel" id="reel"></div>
+    <a class="more" href="/videos/">See all videos</a>
+  </section>
+
   <section class="built" id="apps">
     <h2>Things I’ve switched on</h2>
     <ul>
@@ -288,12 +294,6 @@
       </li>
     </ul>
     <button class="hold" type="button">Pause the recordings</button>
-  </section>
-
-  <section class="videos">
-    <h2>By night, a news show called The&nbsp;Missing&nbsp;W</h2>
-    <div class="reel" id="reel"></div>
-    <a class="more" href="/videos/">See all videos</a>
   </section>
 
   <section class="photos" id="photography">
