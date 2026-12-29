@@ -20,6 +20,7 @@ h1 .switch { vertical-align: .02em; margin-left: .12em; }
 .shots .cover { height: 88%; aspect-ratio: 9 / 16; border-radius: 1rem; }
 /* Wide pictures sit on their own colour, so no empty bands show. */
 .shots .pic:has([src*="mw-1"]) { background: #2A33F0; } .shots .pic:has([src*="mw-2"]) { background: #E3DED8; }
+.shots .pic.letter { grid-template-rows: 100%; }
 .shots .letter { background: #fff; } .shots .letter img { height: 62%; width: auto; }
 .shots h2 { font-size: 1.65rem; line-height: 1.15; letter-spacing: -.02em; margin-top: 1.3rem; }
 .shots p { margin-top: .5rem; max-width: 26em; }

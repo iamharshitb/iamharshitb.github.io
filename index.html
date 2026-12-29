@@ -10,11 +10,18 @@
 <meta property="og:description" content="Communicator, builder and visual storyteller.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://iamharshit.com/">
-<meta property="og:image" content="https://iamharshit.com/images/harshit.jpg">
+<meta property="og:image" content="https://iamharshit.com/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hi, I’m Harshit. By day I tell stories, by night I build things.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/icon-180.png">
+<meta name="theme-color" content="#121412">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=5">
+<link rel="stylesheet" href="/site.css?v=6">
 <script src="/site.js?v=3"></script>
 <style>
   .hero .wrap { min-height: min(100svh, 860px); display: flex; flex-direction: column; padding-bottom: 2.5rem; }
@@ -26,7 +33,7 @@
   .pill + .pill { margin-top: .8rem; }
   .pill small { display: block; font-size: clamp(1.05rem, 1.8vw, 1.5rem); font-weight: 500; line-height: 1.2; }
   .pill strong { display: block; font-size: clamp(2.5rem, 7.6vw, 6.8rem); font-weight: 600; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
-  .knob { position: absolute; top: var(--gap); height: calc(100% - 2 * var(--gap)); aspect-ratio: 1; padding: .62rem; border-radius: 50%; background: var(--ring); box-shadow: 0 1.1rem 1.6rem -.2rem var(--well), 0 .2rem .4rem var(--shadow); transition: transform .5s var(--ease); }
+  .knob { position: absolute; z-index: 1; top: var(--gap); height: calc(100% - 2 * var(--gap)); aspect-ratio: 1; padding: .62rem; border-radius: 50%; background: var(--ring); box-shadow: 0 1.1rem 1.6rem -.2rem var(--well), 0 .2rem .4rem var(--shadow); transition: transform .5s var(--ease); }
   .knob img { border-radius: 50%; width: 100%; height: 100%; object-fit: cover; object-position: 62% 12%; }
   .day { --track: #A3A6A2; justify-content: flex-end; text-align: right; }
   .day .knob { left: var(--gap); }
@@ -45,15 +52,21 @@
   .lead { padding: 1.6rem 1.7rem 1.8rem; border-radius: 1.6rem; background: var(--night); color: var(--paper); font-size: 1.25rem; line-height: 1.5; }
   .lead b { display: block; margin-bottom: .9rem; color: var(--green); font-size: 2.9rem; font-weight: 500; letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
   .jobs { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.6rem; padding: 2.8rem 2.6rem 3rem; }
+  .jobs li:first-child, .jobs li:last-child { grid-column: 1 / -1; }
+  .jobs li:first-child h3 { font-size: 2.3rem; letter-spacing: -.03em; }
+  .jobs li:first-child p { font-size: 1.25rem; line-height: 1.5; max-width: 34em; }
   .jobs h3 { font-size: 1.65rem; margin-bottom: .5rem; }
 
   .own > .wrap { padding-block: 8rem; }
   .videos h2 { max-width: 13em; }
   .reel { display: grid; grid-template-columns: minmax(0, 3.1605fr) repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 3rem 0 1.4rem; }
+  .lost { margin: 2rem 0 1.4rem; font-size: 1.25rem; }
+  .lost a { text-underline-offset: .3em; }
   .more { display: inline-block; padding: .58rem 0; font-weight: 500; text-underline-offset: .35em; text-decoration-color: var(--green); text-decoration-thickness: 2px; }
   .more:hover { text-decoration-thickness: 4px; }
 
-  .built, .photos { margin-top: 8rem; }
+  .videos, .photos { margin-top: 8rem; }
+  .built, .photos { scroll-margin-top: 4rem; }
   /* One switch is on at a time, and its project plays on the stage beside the list. */
   .built ul { list-style: none; position: relative; margin-top: 3rem; min-height: 44rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
   .built li { width: 44%; display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 0 1.8rem; align-items: start; }
@@ -88,6 +101,10 @@
   dialog::backdrop { background: var(--night); opacity: .95; }
   dialog img { max-width: 92vw; max-height: 78dvh; border-radius: 1.2rem; }
   dialog div { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: .6rem; }
+  dialog span { margin-right: auto; }
+  dialog small { display: block; color: var(--grey); font-size: .95rem; }
+  dialog button.turn { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border-radius: 50%; background: var(--slate); color: var(--paper); }
+  .turn svg { width: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.4; }
   dialog button { padding: .6rem 1.3rem; border-radius: 9rem; background: var(--green); color: var(--night); font-weight: 500; }
 
   .contact { background: var(--paper); color: var(--night); padding-block: 6rem; }
@@ -112,6 +129,8 @@
     .work .wrap { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 1050px) {
+    .reel { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 1.2rem; }
+    .long { grid-column: 1 / -1; }
     .built ul { min-height: 0; gap: 4rem; }
     .built li { width: auto; }
     .stage { position: relative; inset: auto; width: auto; grid-column: 1 / -1; margin-top: 1.4rem; opacity: 1; visibility: visible; padding: 1.6rem; }
@@ -139,11 +158,12 @@
     .night .knob::after { background-size: auto, .72rem .5rem; }
     .work { padding-block: 4rem 5rem; background-image: url(/images/scene-tall.jpg); background-position: 50% 88%; }
     .own > .wrap { padding-block: 4.5rem; }
+    .jobs li:first-child h3 { font-size: 1.9rem; } .jobs li:first-child p { font-size: 1.15rem; }
     .jobs { gap: 1.5rem; padding: 1.7rem 1.5rem 1.9rem; }
     .reel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem .9rem; }
-    .long { grid-column: 1 / -1; }
     .reel .short:nth-child(4) { display: none; }
-    .built, .photos { margin-top: 4.5rem; }
+    .videos, .photos { margin-top: 4.5rem; }
+    .built, .photos { scroll-margin-top: 2rem; }
     .row, .row.first { gap: .7rem; margin-top: .7rem; }
     .row.first { flex-direction: column; margin-top: 2rem; }
     .row.first .photo { flex: none; }
@@ -191,6 +211,9 @@
         92% { clip-path: circle(115vmax at 50% 16rem); }
         100% { clip-path: circle(300% at 50% 16rem); }
       }
+      /* The words arrive once the circle is big enough to hold them. */
+      .moves .own > .wrap { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+      @keyframes arrive { 0%, 55% { opacity: 0; } 85%, 100% { opacity: 1; } }
       /* Photos grow from rounded tiles into their frames. */
       .moves .photo { animation: develop linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; }
       .moves .photo:focus-visible { animation: none; }
@@ -235,12 +258,6 @@
 </div></section>
 
 <div class="own" id="night"><div class="wrap">
-  <section class="videos">
-    <h2>By night, a news show called The&nbsp;Missing&nbsp;W</h2>
-    <div class="reel" id="reel"></div>
-    <a class="more" href="/videos/">See all videos</a>
-  </section>
-
   <section class="built" id="apps">
     <h2>Things I’ve switched on</h2>
     <ul>
@@ -273,6 +290,12 @@
     <button class="hold" type="button">Pause the recordings</button>
   </section>
 
+  <section class="videos">
+    <h2>By night, a news show called The&nbsp;Missing&nbsp;W</h2>
+    <div class="reel" id="reel"></div>
+    <a class="more" href="/videos/">See all videos</a>
+  </section>
+
   <section class="photos" id="photography">
     <h2>Photography made me notice things</h2>
     <p>And noticing things changed everything else.</p>
@@ -295,15 +318,15 @@
 <section class="contact" id="contact"><div class="wrap"><div class="talk">
   <span class="sun"></span>
   <div class="panel"><h2>Have an idea? <span>Let’s talk</span></h2><a href="mailto:hello@iamharshit.com">hello@iamharshit.com</a></div>
-  <a class="linked" href="https://www.linkedin.com/in/harshit-bhadauriya/">LinkedIn</a>
-  <a class="email" href="mailto:hello@iamharshit.com"><span>Email me</span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg></i></a>
+  <a class="email" href="https://www.linkedin.com/in/harshit-bhadauriya/"><span>Find me on LinkedIn</span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg></i></a>
 </div></div></section>
 </main>
 
-<dialog id="viewer" aria-label="Photo"><img src="/images/lionesses.jpg" alt="" loading="lazy"><div><span></span><button type="button">Close</button></div></dialog>
+<dialog id="viewer" aria-label="Photo"><img src="/images/lionesses.jpg" alt="" loading="lazy"><div><span aria-live="polite"></span><button class="turn" type="button" aria-label="Previous photo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l-7 7 7 7"/></svg></button><button class="turn" type="button" aria-label="Next photo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg></button><button type="button">Close</button></div></dialog>
 
 <footer><div class="wrap">
   <span>© Harshit Bhadauriya</span>
+  <a href="mailto:hello@iamharshit.com">hello@iamharshit.com</a>
   <a href="https://www.youtube.com/@themissingw">The Missing W on YouTube</a>
   <a href="https://www.linkedin.com/in/harshit-bhadauriya/">LinkedIn</a>
 </div></footer>
@@ -343,13 +366,14 @@ fetch('/videos/videos.json', { cache: 'no-cache' })
     const pick = (kind, n) => shown.filter(v => v.kind === kind).slice(0, n);
     document.getElementById('reel').append(...[...pick('long', 1), ...pick('short', 3)].map(card));
   })
-  .catch(() => document.getElementById('reel').remove());
+  .catch(() => document.getElementById('reel').replaceWith(el('p', { className: 'lost' }, 'The videos did not load. Watch them on ', el('a', { href: 'https://www.youtube.com/@themissingw', textContent: 'The Missing W on YouTube' }), '.')));
 
 // Projects: one switch on at a time. It moves on by itself until the visitor picks one.
 (() => {
   const list = [...document.querySelectorAll('.built li')], wide = matchMedia('(min-width: 1051px)');
   const hold = document.querySelector('.hold'), section = document.querySelector('.built');
-  let held = matchMedia('(prefers-reduced-motion: reduce)').matches, picked = false, near = false, shown = new Set();
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let held = calm, picked = false, near = false, shown = new Set();
   const film = li => li.querySelector('video');
   function update() {
     list.forEach(li => {
@@ -365,7 +389,7 @@ fetch('/videos/videos.json', { cache: 'no-cache' })
     update();
   }
   list.forEach((li, i) => {
-    li.querySelector('.flip').addEventListener('click', () => { picked = true; held = false; show(li); });
+    li.querySelector('.flip').addEventListener('click', () => { picked = true; held = false; show(li); if (!wide.matches) li.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', inline: 'start', block: 'nearest' }); });
     li.querySelector('.says').addEventListener('pointerenter', e => { if (wide.matches && e.pointerType === 'mouse' && !li.classList.contains('now')) { picked = true; show(li); } });
     film(li).addEventListener('ended', () => { if (wide.matches) show(list[(i + 1) % list.length]); });
   });
@@ -380,14 +404,22 @@ fetch('/videos/videos.json', { cache: 'no-cache' })
   list.forEach(li => look.observe(li.querySelector('.stage')));
 })();
 
-const viewer = document.getElementById('viewer');
-document.querySelectorAll('.photo').forEach(b => b.addEventListener('click', () => {
-  const photo = b.firstElementChild;
-  Object.assign(viewer.querySelector('img'), { src: photo.src, alt: photo.alt });
-  viewer.querySelector('span').textContent = photo.alt;
-  viewer.showModal();
-}));
-viewer.addEventListener('click', e => { if (e.target === viewer || e.target.tagName === 'BUTTON') viewer.close(); });
+const viewer = document.getElementById('viewer'), photos = [...document.querySelectorAll('.photo img')];
+let at = 0;
+function look(i) {
+  at = (i + photos.length) % photos.length;
+  Object.assign(viewer.querySelector('img'), { src: photos[at].src, alt: photos[at].alt });
+  viewer.querySelector('span').replaceChildren(photos[at].alt, el('small', { textContent: `${at + 1} of ${photos.length}` }));
+}
+photos.forEach((photo, i) => photo.parentNode.addEventListener('click', () => { look(i); viewer.showModal(); }));
+viewer.querySelectorAll('.turn').forEach((b, i) => b.addEventListener('click', () => look(at + (i ? 1 : -1))));
+viewer.addEventListener('click', e => { if (e.target === viewer || e.target.textContent === 'Close') viewer.close(); });
+viewer.addEventListener('close', () => photos[at].parentNode.focus());
+viewer.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') look(at - 1); if (e.key === 'ArrowRight') look(at + 1); });
+// Swipe left or right on a phone. A pinch to zoom is left alone.
+let from = null;
+viewer.addEventListener('touchstart', e => { from = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+viewer.addEventListener('touchend', e => { if (from === null || visualViewport.scale > 1) return; const d = e.changedTouches[0].clientX - from; if (Math.abs(d) > 50) look(at + (d < 0 ? 1 : -1)); });
 </script>
 </body>
 </html>
