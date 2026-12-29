@@ -41,6 +41,8 @@ def merge(data, feed):
     ids = {v["id"] for v in live}
     oldest = min((v["date"] for v in live), default="9999")
     for v in data["videos"]:
+        if v.get("youtube") is False or v["show"] != data["channel"]["name"]:
+            continue  # added by hand, not from this channel
         if v["id"] not in ids and live and (len(live) < FEED_LIMIT or v["date"] > oldest):
             v["offline"] = True
     data["videos"].sort(key=lambda v: v["date"], reverse=True)

@@ -39,6 +39,8 @@
 
   h2 { font: 400 clamp(2.4rem, 5vw, 4rem)/1 var(--font-display); margin-bottom: 1.5rem; }
   section + section { margin-top: 6rem; }
+  .about { font: italic 400 1.2rem/1.5 var(--font-accent); max-width: 34em; margin: -.6rem 0 2rem; }
+  .sub { font: 400 1.8rem/1 var(--font-display); margin: 3.5rem 0 1.5rem; }
 
   .episodes { display: grid; gap: 4rem 2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .episodes .card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 2.5rem; align-items: end; }
@@ -47,7 +49,7 @@
 
   .frame { position: relative; display: block; width: 100%; aspect-ratio: 16/9; background: var(--dark); border: 0; overflow: hidden; cursor: pointer; transition: transform .2s, box-shadow .2s; }
   .short .frame { aspect-ratio: 9/16; }
-  button.frame:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--coral); }
+  button.frame:hover, a.frame:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--coral); }
   .frame img, .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
   .play { position: absolute; right: 0; bottom: 0; width: 56px; height: 56px; background: var(--coral); display: grid; place-items: center; }
   .play svg { width: 20px; fill: #fff; }
@@ -73,7 +75,7 @@
     .play { width: 44px; height: 44px; } .play svg { width: 16px; }
     .shorts { gap: 2rem 1rem; } .short h3 { font-size: 1.25rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .frame { transition: none; } button.frame:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .frame { transition: none; } button.frame:hover, a.frame:hover { transform: none; } }
 </style>
 </head>
 <body>
@@ -97,7 +99,7 @@
 
 <main>
   <h1>Videos<span>.</span></h1>
-  <p class="intro">I write and voice The Missing W, a weekly news wrap about what the news means for you.</p>
+  <p class="intro" id="intro">I write and voice The Missing W, a weekly news wrap about what the news means for you.</p>
   <div id="list"><noscript><p class="note">Watch them on <a href="https://www.youtube.com/@themissingw">The Missing W on YouTube</a>.</p></noscript></div>
 </main>
 
@@ -122,10 +124,12 @@ function card(v) {
   const img = el('img', { alt: '', loading: 'lazy', src: v.thumb ? `thumbs/${v.id}.jpg` : `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` });
   const play = el('span', { className: 'play' });
   play.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z"/></svg>';
-  const button = el('button', { className: 'frame', type: 'button' }, img, play);
-  button.setAttribute('aria-label', 'Play: ' + v.title);
+  // A video with no YouTube copy ("youtube": false) opens its LinkedIn or Instagram post instead of playing here.
+  const post = v.youtube === false && (v.linkedin || v.instagram);
+  const button = post ? el('a', { className: 'frame', href: post }, img, play) : el('button', { className: 'frame', type: 'button' }, img, play);
+  button.setAttribute('aria-label', (post ? `Watch on ${v.linkedin ? 'LinkedIn' : 'Instagram'}: ` : 'Play: ') + v.title);
   // The YouTube player loads only after a click, so the page stays fast and sets no YouTube cookies before that.
-  button.addEventListener('click', () => {
+  if (!post) button.addEventListener('click', () => {
     const player = el('iframe', {
       src: `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1`,
       title: v.title, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', referrerPolicy: 'strict-origin-when-cross-origin'
@@ -135,7 +139,7 @@ function card(v) {
   });
   const date = new Date(v.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   const links = el('p', { className: 'links' });
-  const urls = [['YouTube', short ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`], ['Instagram', v.instagram], ['LinkedIn', v.linkedin]];
+  const urls = [['YouTube', v.youtube === false ? '' : short ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`], ['Instagram', v.instagram], ['LinkedIn', v.linkedin]];
   for (const [name, url] of urls) if (url) links.append(el('a', { href: url, textContent: name }));
   return el('article', { className: 'card ' + v.kind }, button,
     el('div', {}, el('h3', { textContent: v.title }), el('p', { className: 'meta', textContent: `${v.show}, ${date}` }), links));
@@ -145,9 +149,21 @@ fetch('videos.json', { cache: 'no-cache' })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
     const shown = data.videos.filter(v => !v.hide && !v.offline);
-    for (const [kind, cls, title] of [['long', 'episodes', 'Full episodes'], ['short', 'shorts', 'Short videos']]) {
-      const videos = shown.filter(v => v.kind === kind);
-      if (videos.length) list.append(el('section', {}, el('h2', { textContent: title }), el('div', { className: cls }, ...videos.map(card))));
+    const kinds = [['long', 'episodes', 'Full episodes'], ['short', 'shorts', 'Short videos']];
+    const grids = (videos, tag, cls) => kinds.flatMap(([kind, grid, title]) => {
+      const some = videos.filter(v => v.kind === kind);
+      return some.length ? [[el(tag, { textContent: title, className: cls }), el('div', { className: grid }, ...some.map(card))]] : [];
+    });
+    // One show: a section for each kind of video. Two or more: a section for each show, in the order they appear in "shows".
+    const shows = [...new Set([...Object.keys(data.shows || {}), ...shown.map(v => v.show)])].filter(name => shown.some(v => v.show === name));
+    if (shows.length < 2) for (const part of grids(shown, 'h2', '')) list.append(el('section', {}, ...part));
+    else {
+      if (data.intro) document.getElementById('intro').textContent = data.intro;
+      for (const name of shows) {
+        const parts = grids(shown.filter(v => v.show === name), 'p', 'sub');
+        list.append(el('section', {}, el('h2', { textContent: name }), el('p', { className: 'about', textContent: (data.shows || {})[name] || '' }),
+          ...(parts.length > 1 ? parts.flat() : parts[0].slice(1))));
+      }
     }
     if (!shown.length) throw new Error('no videos');
   })
