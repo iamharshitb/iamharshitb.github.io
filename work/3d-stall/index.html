@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Stall Layout | Harshit Bhadauriya</title>
+<meta name="description" content="Walk around a big exhibition stall in 3D, before anyone builds it.">
+<link rel="canonical" href="https://iamharshit.com/work/3d-stall/">
+<meta property="og:title" content="3D Stall Layout, by Harshit Bhadauriya">
+<meta property="og:description" content="Walk around a big exhibition stall in 3D, before anyone builds it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamharshit.com/work/3d-stall/">
+<meta property="og:image" content="https://iamharshit.com/work/media/3d-stall.jpg">
+<link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/icon-180.png">
+<meta name="theme-color" content="#121412">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=6">
+<link rel="stylesheet" href="/work/work.css?v=4">
+<script src="/site.js?v=3"></script>
+</head>
+<body>
+
+<header class="wrap">
+  <nav aria-label="Main">
+    <a href="/">Harshit Bhadauriya</a>
+    <a href="/#work">Work</a>
+    <a href="/#apps" aria-current="true">Projects</a>
+    <a href="/videos/">Videos</a>
+    <a href="/#photography">Photos</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="top">
+    <div>
+      <h1 class="on">3D Stall <span style="white-space:nowrap">Layout <span class="switch" aria-hidden="true"></span></span></h1>
+      <p class="line">Walk around a big exhibition stall in 3D, before anyone builds it.</p>
+      <p class="why">A flat floor plan can’t tell you what a visitor sees first, or where the queue will form.</p>
+      <a class="go" href="/work/3d-stall/demo/" target="_blank" rel="noopener" aria-label="Walk around the sample stall (opens in a new tab)">Walk around the sample stall</a>
+    </div>
+    <div class="screen"><div class="device laptop"><video src="/work/media/3d-stall.mp4" poster="/work/media/3d-stall.jpg" width="1280" height="800" muted loop playsinline autoplay aria-label="Silent recording of 3D Stall Layout"></video></div><button class="play-pause" type="button">Pause</button></div>
+  </div>
+  <ul class="shots">
+    <li><div class="pic"><div class="device laptop"><img src="/work/media/3d-1.jpg" alt="3D Stall Layout: Every route, drawn" loading="lazy"></div></div><h2>Every route, drawn</h2><p>Visitors and partners take different paths. Switch each one on, or walk it at eye level.</p></li>
+    <li><div class="pic"><div class="device laptop"><img src="/work/media/3d-2.jpg" alt="3D Stall Layout: Lift the floor" loading="lazy"></div></div><h2>Lift the floor</h2><p>Pull the levels apart, or slice through a wall, to see how the rooms fit together.</p></li>
+    <li><div class="pic"><div class="device laptop"><img src="/work/media/3d-3.jpg" alt="3D Stall Layout: Stand at any demo" loading="lazy"></div></div><h2>Stand at any demo</h2><p>Street view puts you in front of each of the 17 demos, one arrow at a time.</p></li>
+  </ul>
+  <p class="note">The event, stall name and exhibits are made up, and the floor plan has been changed.</p>
+  <a class="next" href="/work/the-common-room/"><span class="switch" aria-hidden="true"></span><span><small>Next</small>The Common Room</span></a>
+</main>
+
+<footer><div class="wrap">
+  <span>© Harshit Bhadauriya</span>
+  <a href="mailto:hello@iamharshit.com">hello@iamharshit.com</a>
+  <a href="https://www.youtube.com/@themissingw">The Missing W on YouTube</a>
+  <a href="https://www.linkedin.com/in/harshit-bhadauriya/">LinkedIn</a>
+</div></footer>
+
+<script>
+const film = document.querySelector('.screen video'), button = document.querySelector('.play-pause');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { film.autoplay = false; film.pause(); }
+const label = () => { button.setAttribute('aria-label', film.paused ? 'Play' : 'Pause'); button.innerHTML = film.paused ? '<svg viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg>' : '<svg viewBox="0 0 20 20"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg>'; };
+film.addEventListener('play', label); film.addEventListener('pause', label); label();
+button.addEventListener('click', () => film.paused ? film.play() : film.pause());
+</script>
+</body>
+</html>
